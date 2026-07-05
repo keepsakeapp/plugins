@@ -26,6 +26,17 @@ The user does not know or care about git. Never say "commit", "branch",
 it is irrelevant to them. Talk only about **snapshots** (saved copies) and
 **changes since the last snapshot**.
 
+## Only in Keepsake projects
+
+A project uses Keepsake when `.git/config` contains a `[keepsake]` section —
+check with `grep -qs '^\[keepsake\]' .git/config` before running any keepsake
+command on your own initiative. `keepsake status` quietly starts tracking
+whatever folder it runs in, so in a project without that marker, only run
+keepsake when the user explicitly wants to start using Keepsake there.
+
+If `keepsake` is not on PATH, use the desktop app's copy:
+`/Applications/Keepsake.app/Contents/Resources/bin/keepsake`.
+
 ## Commands
 
 Run these from the project root.
@@ -42,7 +53,7 @@ Run these from the project root.
 
 ## Workflow
 
-1. **When you start working in the project, run `keepsake status`.**
+1. **When you start working in a Keepsake project, run `keepsake status`.**
    - *"There are no un-snapshotted changes."* — nothing pending; just work.
    - *"There are changes that have not been snapshotted…"* — the user has unsaved
      work. Do **not** snapshot automatically. Mention it only if relevant.

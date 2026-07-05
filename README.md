@@ -24,9 +24,19 @@ The plugin has two parts:
 
 ## Codex
 
-`codex/keepsake.md` is an instructions snippet — append it to
-`~/.codex/AGENTS.md` (or a project's `AGENTS.md`). Codex's extension surface
-is still moving; revisit when it has a stable skill/plugin mechanism.
+Codex supports the same skill format, so it uses the same skill folder:
+
+```
+mkdir -p ~/.agents/skills
+cp -R keepsake/skills/keepsake ~/.agents/skills/keepsake
+```
+
+(Or ask Codex's `$skill-installer` to fetch `keepsake/skills/keepsake` from
+this repo.)
+
+Codex has no session-start hooks, so there is no equivalent of the automatic
+`keepsake status` on launch — detection lives in the skill itself, which
+checks for the `[keepsake]` marker in `.git/config` before acting.
 
 ## Local development
 
