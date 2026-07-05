@@ -1,0 +1,13 @@
+{
+  "name": "keepsake",
+  "owner": {
+    "name": "Keepsake"
+  },
+  "plugins": [
+    {
+      "name": "keepsake",
+      "source": "./keepsake",
+      "description": "Save, list, and restore point-in-time snapshots of your project with Keepsake. Requires the Keepsake desktop app."
+    }
+  ]
+}

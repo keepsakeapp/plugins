@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "grep -qs '^\\[keepsake\\]' .git/config && '/Applications/Keepsake.app/Contents/Resources/bin/keepsake' status || true"
+          }
+        ]
+      }
+    ]
+  }
+}

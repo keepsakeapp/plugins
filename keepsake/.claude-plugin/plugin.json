@@ -1,0 +1,9 @@
+{
+  "name": "keepsake",
+  "version": "0.1.0",
+  "description": "Save, list, and restore point-in-time snapshots of your project with Keepsake. Requires the Keepsake desktop app.",
+  "author": {
+    "name": "Keepsake"
+  },
+  "license": "MIT"
+}
