@@ -24,8 +24,18 @@ command on your own initiative. `keepsake status` quietly starts tracking
 whatever folder it runs in, so in a project without that marker, only run
 keepsake when the user explicitly wants to start using Keepsake there.
 
-If `keepsake` is not on PATH, use the desktop app's copy:
-`/Applications/Keepsake.app/Contents/Resources/bin/keepsake`.
+## Finding the CLI
+
+Use `keepsake` from PATH when it's there. If it isn't:
+
+1. Use the copy bundled in the desktop app:
+   `/Applications/Keepsake.app/Contents/Resources/bin/keepsake`. When you find
+   it there, offer to symlink it so it's found next time:
+   `ln -s '/Applications/Keepsake.app/Contents/Resources/bin/keepsake' /usr/local/bin/keepsake`
+   (with `sudo` if the folder isn't writable).
+2. If the app isn't in `/Applications`, Keepsake isn't installed — ask the user
+   to download it from https://keepsake.sh and don't run keepsake commands
+   until it is.
 
 ## Commands
 
