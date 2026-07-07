@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "keepsake",
-      "source": "./keepsake",
+      "source": "./",
       "description": "Save, list, and restore point-in-time snapshots of your project with Keepsake. Requires the Keepsake desktop app."
     }
   ]

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "bash": "sh \"${PLUGIN_ROOT}/hooks/session-start.sh\" \"${PLUGIN_ROOT}\"",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}

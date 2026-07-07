@@ -1,0 +1,33 @@
+# One authoritative file: skills/keepsake/SKILL.md. Every other file that
+# carries the skill's prose is generated from it — edit the skill, run
+# `mise run sync`, commit the lot.
+
+[tasks.sync]
+description = "Regenerate every provider copy from skills/keepsake/SKILL.md"
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+
+# The skill body, without its YAML frontmatter
+body="$(awk '/^---$/ { if (c < 2) { c++; next } } c == 2' skills/keepsake/SKILL.md | sed '/./,$!d')"
+[ -n "$body" ] || { echo "empty skill body — frontmatter parse failed?" >&2; exit 1; }
+
+emit() { mkdir -p "$(dirname "$1")"; printf '%s\n' "$body" > "$1"; echo "  $1"; }
+
+echo "synced from skills/keepsake/SKILL.md:"
+emit AGENTS.md                       # agents standard; Gemini reads it via gemini-extension.json
+emit .windsurf/rules/keepsake.md
+emit .github/copilot-instructions.md
+
+mkdir -p .cursor/rules
+{
+  printf -- '---\ndescription: Keepsake — save and restore snapshots of this project. Only act in projects already using Keepsake.\nglobs:\nalwaysApply: true\n---\n\n'
+  printf '%s\n' "$body"
+} > .cursor/rules/keepsake.mdc
+echo "  .cursor/rules/keepsake.mdc"
+'''
+
+[tasks.check]
+description = "Fail if any provider copy has drifted from the skill"
+depends = ["sync"]
+run = "git diff --exit-code -- AGENTS.md .cursor .windsurf .github/copilot-instructions.md"

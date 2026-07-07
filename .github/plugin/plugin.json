@@ -1,0 +1,13 @@
+{
+  "name": "keepsake",
+  "version": "0.2.0",
+  "description": "Save, list, and restore point-in-time snapshots of your project with Keepsake. Requires the Keepsake desktop app.",
+  "author": {
+    "name": "Keepsake"
+  },
+  "homepage": "https://keepsake.gitbutler.com",
+  "repository": "https://github.com/keepsakeapp/plugins",
+  "license": "MIT",
+  "skills": "skills/",
+  "hooks": "hooks/copilot-hooks.json"
+}
